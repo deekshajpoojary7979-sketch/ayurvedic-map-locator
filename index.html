@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayurvedic Map Locator</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <h1>Ayurvedic Map Locator</h1>
+      <div class="search-bar">
+        <input type="search" id="searchBox" placeholder="Search a city or area">
+        <button id="searchBtn">Search</button>
+      </div>
+      <button id="nearMeBtn" class="full">📍 Use my location</button>
+      <p id="status">Search a place to find Ayurvedic spots.</p>
+      <div id="clinicList"></div>
+      <hr>
+      <h2>My bookings</h2>
+      <div id="myBookings"></div>
+      <p><a href="doctor.html">Doctor page →</a></p>
+    </aside>
+    <div id="map"></div>
+  </div>
+
+  <dialog id="bookDialog">
+    <h3 id="bookTitle"></h3>
+    <input type="text" id="clientName" placeholder="Your name">
+    <input type="date" id="bookDate">
+    <div class="row">
+      <button id="confirmBook">Send request</button>
+      <button id="cancelBook">Cancel</button>
+    </div>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
