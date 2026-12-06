@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login · Ayurvedic Map Locator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; font-family: 'Poppins', sans-serif;
+      display: grid; grid-template-columns: 1.05fr 1fr; background: #fbf8f1; color: #1f2d1f;
+    }
+
+    /* ---------- Left hero ---------- */
+    .hero {
+      position: relative; overflow: hidden; color: #fff; padding: 60px 54px;
+      display: flex; flex-direction: column; justify-content: center;
+      background: linear-gradient(145deg, #1b5e20 0%, #2e7d32 55%, #66bb6a 100%);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.08);
+    }
+    .hero::before { width: 420px; height: 420px; top: -120px; right: -140px; }
+    .hero::after { width: 300px; height: 300px; bottom: -90px; left: -80px; }
+    .hero > * { position: relative; z-index: 1; }
+    .logo { font-size: 64px; margin-bottom: 8px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: 44px; line-height: 1.15; margin: 0 0 14px; }
+    .hero p.sub { font-size: 17px; opacity: .92; max-width: 420px; line-height: 1.6; margin: 0 0 30px; }
+    .perks { list-style: none; padding: 0; margin: 0; }
+    .perks li {
+      display: flex; align-items: center; gap: 14px; margin: 14px 0; font-size: 15px;
+      background: rgba(255,255,255,.12); padding: 12px 16px; border-radius: 14px;
+      backdrop-filter: blur(4px); max-width: 420px;
+    }
+    .perks span { font-size: 22px; }
+
+    /* ---------- Right form ---------- */
+    .panel { display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+    .card {
+      width: 100%; max-width: 480px; background: #fff; border-radius: 28px;
+      padding: 40px 38px; box-shadow: 0 20px 60px rgba(30, 80, 30, .15);
+    }
+    .back { display: inline-block; margin-bottom: 18px; color: #2e7d32; font-size: 14px; text-decoration: none; font-weight: 500; }
+
+    .tabs { display: flex; background: #eef5ec; border-radius: 999px; padding: 5px; margin-bottom: 26px; }
+    .tabs button {
+      flex: 1; border: none; background: transparent; padding: 12px; border-radius: 999px;
+      font-family: inherit; font-size: 15px; font-weight: 600; color: #5d6d5d; cursor: pointer; transition: .25s;
+    }
+    .tabs button.active { background: #2e7d32; color: #fff; box-shadow: 0 6px 16px rgba(46,125,50,.35); }
+
+    h2 { font-family: 'Playfair Display', serif; font-size: 32px; margin: 0 0 4px; color: #1b5e20; }
+    .hint { color: #6b7a6b; margin: 0 0 24px; font-size: 15px; }
+
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px; color: #3c4a3c; }
+    .input-wrap { position: relative; }
+    .input-wrap input {
+      width: 100%; padding: 17px 18px 17px 50px; font-size: 16px; font-family: inherit;
+      border: 2px solid #e3ebe0; border-radius: 16px; background: #fcfdfb; outline: none; transition: .2s;
+    }
+    .input-wrap input:focus { border-color: #2e7d32; background: #fff; box-shadow: 0 0 0 5px rgba(46,125,50,.12); }
+    .input-wrap .ico { position: absolute; left: 17px; top: 50%; transform: translateY(-50%); font-size: 19px; }
+    .eye {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; font-size: 19px; cursor: pointer; padding: 6px;
+    }
+
+    .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .role input { display: none; }
+    .role-box {
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px;
+      padding: 16px 10px; border: 2px solid #e3ebe0; border-radius: 16px; cursor: pointer; transition: .2s;
+    }
+    .role-box .big { font-size: 32px; }
+    .role-box b { font-size: 15px; }
+    .role-box small { color: #6b7a6b; font-size: 12px; }
+    .role input:checked + .role-box { border-color: #2e7d32; background: #e8f5e9; box-shadow: 0 6px 18px rgba(46,125,50,.18); }
+
+    .submit {
+      width: 100%; margin-top: 8px; padding: 18px; font-size: 17px; font-weight: 600; font-family: inherit;
+      color: #fff; border: none; border-radius: 16px; cursor: pointer;
+      background: linear-gradient(135deg, #43a047, #1b5e20); transition: .2s;
+      box-shadow: 0 10px 24px rgba(46,125,50,.35);
+    }
+    .submit:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(46,125,50,.45); }
+    .submit:disabled { opacity: .6; cursor: wait; transform: none; }
+
+    #msg { min-height: 22px; margin: 14px 0 0; color: #c62828; font-size: 14px; text-align: center; }
+    .is-login .signup-only { display: none; }
+
+    /* ---------- Phone ---------- */
+    @media (max-width: 860px) {
+      body { grid-template-columns: 1fr; }
+      .hero { padding: 34px 26px 60px; }
+      .hero h1 { font-size: 30px; }
+      .logo { font-size: 40px; }
+      .perks { display: none; }
+      .hero p.sub { margin-bottom: 0; font-size: 15px; }
+      .panel { padding: 0 16px 30px; margin-top: -34px; }
+      .card { padding: 30px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="logo">🌿</div>
+    <h1>Heal naturally.<br>Find care near you.</h1>
+    <p class="sub">Discover trusted Ayurvedic clinics and medical shops, check their timings, get directions and book your visit in minutes.</p>
+    <ul class="perks">
+      <li><span>📍</span> Find clinics on a live map</li>
+      <li><span>🕒</span> See open and closed timings</li>
+      <li><span>🚗</span> Directions by car, bike or walk</li>
+      <li><span>✅</span> Book and get doctor confirmation</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <div class="card is-login" id="card">
+      <a class="back" href="index.html">← Back to map</a>
+
+      <div class="tabs">
+        <button id="tabLogin" class="active" type="button">Login</button>
+        <button id="tabSignup" type="button">Sign up</button>
+      </div>
+
+      <h2 id="title">Welcome back</h2>
+      <p class="hint" id="hint">Login to see your bookings.</p>
+
+      <div class="field signup-only">
+        <label for="nameIn">Your name</label>
+        <div class="input-wrap"><span class="ico">👤</span><input id="nameIn" placeholder="e.g. Deeksha"></div>
+      </div>
+
+      <div class="field">
+        <label for="emailIn">Email</label>
+        <div class="input-wrap"><span class="ico">✉️</span><input id="emailIn" type="email" placeholder="you@example.com"></div>
+      </div>
+
+      <div class="field">
+        <label for="passIn">Password</label>
+        <div class="input-wrap">
+          <span class="ico">🔒</span>
+          <input id="passIn" type="password" placeholder="At least 6 characters">
+          <button class="eye" id="eyeBtn" type="button" title="Show password">👁️</button>
+        </div>
+      </div>
+
+      <div class="field signup-only">
+        <label>I am a...</label>
+        <div class="roles">
+          <label class="role">
+            <input type="radio" name="role" value="client" checked>
+            <span class="role-box"><span class="big">🧘</span><b>Client</b><small>Find and book clinics</small></span>
+          </label>
+          <label class="role">
+            <input type="radio" name="role" value="doctor">
+            <span class="role-box"><span class="big">🩺</span><b>Doctor / Clinic</b><small>List my clinic</small></span>
+          </label>
+        </div>
+      </div>
+
+      <button class="submit" id="submitBtn" type="button">Login</button>
+      <p id="msg"></p>
+    </div>
+  </section>
+
+  <script type="module">
+    import { auth, db } from "./firebase.js";
+    import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const $ = id => document.getElementById(id);
+    const go = role => { location.href = role === "doctor" ? "doctor.html" : "index.html"; };
+    let mode = "login";
+
+    function setMode(m) {
+      mode = m;
+      $("card").classList.toggle("is-login", m === "login");
+      $("tabLogin").classList.toggle("active", m === "login");
+      $("tabSignup").classList.toggle("active", m === "signup");
+      $("title").textContent = m === "login" ? "Welcome back" : "Create your account";
+      $("hint").textContent = m === "login" ? "Login to see your bookings." : "It takes less than a minute.";
+      $("submitBtn").textContent = m === "login" ? "Login" : "Create account";
+      $("msg").textContent = "";
+    }
+    $("tabLogin").onclick = () => setMode("login");
+    $("tabSignup").onclick = () => setMode("signup");
+
+    $("eyeBtn").onclick = () => {
+      const p = $("passIn");
+      p.type = p.type === "password" ? "text" : "password";
+    };
+
+    function friendly(e) {
+      const map = {
+        "auth/invalid-credential": "Wrong email or password.",
+        "auth/invalid-email": "Please enter a valid email.",
+        "auth/email-already-in-use": "This email is already registered. Try Login.",
+        "auth/weak-password": "Password must be at least 6 characters.",
+        "auth/missing-password": "Please enter your password.",
+        "auth/too-many-requests": "Too many tries. Please wait a minute."
+      };
+      return map[e.code] || e.message;
+    }
+
+    async function submit() {
+      const email = $("emailIn").value.trim();
+      const pass = $("passIn").value;
+      if (!email || !pass) { $("msg").textContent = "Enter your email and password."; return; }
+      $("submitBtn").disabled = true;
+      $("msg").textContent = "";
+      try {
+        if (mode === "signup") {
+          const role = document.querySelector('input[name="role"]:checked').value;
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          await setDoc(doc(db, "users", cred.user.uid), { name: $("nameIn").value.trim() || "User", role });
+          go(role);
+        } else {
+          const cred = await signInWithEmailAndPassword(auth, email, pass);
+          const snap = await getDoc(doc(db, "users", cred.user.uid));
+          go(snap.exists() ? snap.data().role : "client");
+        }
+      } catch (e) {
+        $("msg").textContent = friendly(e);
+        $("submitBtn").disabled = false;
+      }
+    }
+    $("submitBtn").onclick = submit;
+    document.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+  </script>
+</body>
+</html>

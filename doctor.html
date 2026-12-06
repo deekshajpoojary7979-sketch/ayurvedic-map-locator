@@ -12,4 +12,39 @@
   <div id="requests"></div>
   <script src="doctor.js"></script>
 </body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="padding:20px;max-width:600px">
+  <h1>Doctor dashboard</h1>
+  <p><a href="index.html">← Map</a> &nbsp; <button id="logoutBtn">Logout</button></p>
+
+  <div id="content" hidden>
+    <h2>My clinic</h2>
+    <div class="form">
+      <input id="cName" placeholder="Clinic name">
+      <input id="cPhone" placeholder="Phone">
+      <input id="cAddress" placeholder="Full address">
+      <input id="cLat" placeholder="Latitude (from Google Maps)">
+      <input id="cLng" placeholder="Longitude (from Google Maps)">
+      Opens at <input id="cOpen" type="time" value="09:00">
+      Closes at <input id="cClose" type="time" value="19:00">
+      <input id="cClosed" placeholder="Closed days: 0=Sun,1=Mon... e.g. 0 or 0,3 (blank = none)">
+      <input id="cImage" placeholder="Photo link (optional)">
+      <input id="cFees" placeholder="Fees (private, only you can see this)">
+    </div>
+    <button id="saveClinic">Save clinic</button>
+    <p id="clinicMsg"></p>
+
+    <h2>Booking requests</h2>
+    <div id="requests"></div>
+  </div>
+
+  <script type="module" src="doctor.js"></script>
+</body>
 </html>

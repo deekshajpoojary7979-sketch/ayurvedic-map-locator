@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,8 @@
   <div id="app">
     <aside id="sidebar">
       <h1>Ayurvedic Map Locator</h1>
+      <p class="tagline">Find trusted Ayurvedic care near you</p>
+      <p id="authBar"></p>
       <div class="search-bar">
         <input type="search" id="searchBox" placeholder="Search a city or area">
         <button id="searchBtn">Search</button>
@@ -21,7 +23,7 @@
       <hr>
       <h2>My bookings</h2>
       <div id="myBookings"></div>
-      <p><a href="doctor.html">Doctor page →</a></p>
+     
     </aside>
     <div id="map"></div>
   </div>
@@ -37,6 +39,6 @@
   </dialog>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="app.js"></script>
+ <script type="module" src="app.js"></script>
 </body>
 </html>
